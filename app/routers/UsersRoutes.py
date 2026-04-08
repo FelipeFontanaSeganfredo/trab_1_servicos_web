@@ -35,13 +35,18 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 # autenticada
 @router.delete("/{user_id}")
 def delete_user(
-    user_id: int,
+    user_id: int, 
     db: Session = Depends(get_db),
     current_user = Depends(get_current_user)
 ):
-    success = UserController.delete_user(user_id, db)
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=403, 
+            detail="Você não tem permissão para deletar outro usuário!"
+        )
 
+    success = UserController.delete_user(user_id, db)
     if not success:
         raise HTTPException(status_code=404, detail="Usuário não encontrado")
-
-    return {"message": "Usuário deletado"}
+    
+    return {"message": "Usuário deletado com sucesso"}

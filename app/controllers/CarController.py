@@ -18,3 +18,6 @@ def get_car(car_id: int, db: Session = Depends(get_db)):
 
 def delete_car(car_id: int, db: Session = Depends(get_db)):
     return CarService.delete_car(db, car_id)
+
+def update_car(car_id, car_data, db, owner_id):
+    return CarService.update_car(db, car_id, car_data, owner_id)

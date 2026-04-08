@@ -14,3 +14,6 @@ def get_car(db, car_id):
 
 def delete_car(db, car_id):
     return CarRepository.delete(db, car_id)
+
+def update_car(db, car_id, car_data, owner_id):
+    return CarRepository.update(db, car_id, car_data.model_dump(), owner_id)

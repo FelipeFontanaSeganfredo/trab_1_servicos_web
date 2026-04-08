@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.Security import SECRET_KEY, ALGORITHM
 from app.core.Database import get_db
-from app.repositories.UserRepository import get_user_by_id
+from app.repositories.UserRepository import get_by_id
 
 security = HTTPBearer()
 
@@ -23,7 +23,7 @@ def get_current_user(
         if user_id is None:
             raise HTTPException(status_code=401, detail="Token inválido")
 
-        user = get_user_by_id(db, user_id)
+        user = get_by_id(db, user_id)
 
         if not user:
             raise HTTPException(status_code=401, detail="Usuário não existe")

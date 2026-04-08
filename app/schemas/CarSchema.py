@@ -14,3 +14,7 @@ class CarResponse(BaseModel):
     owner_id: int | None = None
 
     model_config = {"from_attributes": True}
+
+class CarUpdate(BaseModel):
+    marca: Optional[str] = None
+    modelo: Optional[str] = None
